@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aliya's Experience Check-in 💗</title>
+<title>Saquib's Annual Performance Review 📋</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fff4f8;
+    --bg: #f8f3ff;
     --ink: #4a2238;
     --soft: #8a5a73;
     --pink: #ff5c9d;
-    --rose: #ff8fb8;
-    --blush: #ffd6e6;
+    --rose: #c9a4f0;
+    --blush: #e8dafc;
     --card: #ffffff;
-    --grad: linear-gradient(90deg, #ff5c9d, #ff9ec4, #c86bff, #ff5c9d);
+    --grad: linear-gradient(90deg, #ff5c9d, #d77be8, #a57bf0, #ff5c9d);
     font-family: 'Kalam', 'Segoe Print', 'Bradley Hand', cursive;
   }
   * { box-sizing: border-box; }
@@ -24,8 +24,8 @@
   body {
     margin: 0;
     background:
-      radial-gradient(circle at 10% 0%, var(--blush) 0, transparent 40%),
-      radial-gradient(circle at 100% 30%, #ffe3ef 0, transparent 35%),
+      radial-gradient(circle at 10% 0%, #ffd6e6 0, transparent 40%),
+      radial-gradient(circle at 100% 30%, #e2d2fb 0, transparent 40%),
       var(--bg);
     color: var(--ink);
     font-size: 1.1rem;
@@ -42,7 +42,7 @@
     font-size: clamp(3.4rem, 16vw, 5.5rem);
     font-weight: 700;
     line-height: 1.05;
-    background: var(--grad);
+    background: linear-gradient(90deg, #ff5c9d, #ff9ec4, #c86bff, #ff5c9d);
     background-size: 300% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -56,6 +56,16 @@
   .hero p { margin: 0 auto; max-width: 26rem; color: var(--soft); }
   .hero .please { display: block; margin-top: .6rem; font-size: 1.5rem; font-weight: 700; color: var(--pink); }
 
+  /* Countdown */
+  .countdown { margin-top: 1.8rem; }
+  .cd-title { font-weight: 700; margin-bottom: .7rem; }
+  .cd-units { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+  .cd-units[hidden] { display: none; }
+  .cd-units div { background: var(--card); border: 2px solid #ff8fb8; border-radius: 1rem; padding: .6rem .2rem .4rem; box-shadow: 0 4px 0 var(--blush); }
+  .cd-units b { display: block; font-size: 1.9rem; line-height: 1.15; color: var(--pink); font-variant-numeric: tabular-nums; }
+  .cd-units span { font-size: .9rem; color: var(--soft); }
+  .cd-note { margin-top: .8rem; font-size: .95rem; font-weight: 300; color: var(--soft); }
+
   /* Questions */
   form { display: grid; gap: 1.4rem; margin-top: 1rem; }
   .q {
@@ -66,15 +76,15 @@
     box-shadow: 0 6px 0 var(--blush);
   }
   .q:nth-child(even) { border-radius: 1.4rem 1.4rem .4rem 1.4rem; }
-  .q label { display: block; font-weight: 700; margin-bottom: .7rem; }
-  .q label small { display: block; font-weight: 300; color: var(--soft); }
+  .q label, .q-title { display: block; font-weight: 700; margin-bottom: .7rem; }
+  .q label small, .q-title small { display: block; font-weight: 300; color: var(--soft); }
   textarea {
     width: 100%;
     min-height: 4.5rem;
     resize: vertical;
     font: inherit;
     color: var(--ink);
-    background: #fff9fc;
+    background: #fcfaff;
     border: 2px solid var(--blush);
     border-radius: .9rem;
     padding: .7rem .85rem;
@@ -82,6 +92,19 @@
   }
   textarea::placeholder { color: #c9a3b5; }
   textarea:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 4px rgba(255,92,157,.2); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+  .q .chip { position: relative; margin: 0; font-weight: 400; cursor: pointer; }
+  .chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .chip span {
+    display: block; padding: .5rem .9rem; border-radius: 999px;
+    background: #fcfaff; border: 2px solid var(--blush);
+    transition: background .2s, border-color .2s;
+  }
+  .chip input:checked + span { background: var(--blush); border-color: var(--pink); }
+  .chip input:checked + span::before { content: "✓ "; font-weight: 700; }
+  .chip input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .q .other { margin-bottom: .3rem; }
 
   /* Button */
   button {
@@ -92,11 +115,11 @@
     padding: .9rem 1.5rem;
     width: 100%;
     cursor: pointer;
-    box-shadow: 0 6px 0 #d63d7d;
+    box-shadow: 0 6px 0 #9a55c9;
     transition: transform .15s, box-shadow .15s, background-position .4s;
   }
   button:hover { background-position: 100% 0; }
-  button:active { transform: translateY(4px); box-shadow: 0 2px 0 #d63d7d; }
+  button:active { transform: translateY(4px); box-shadow: 0 2px 0 #9a55c9; }
   button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   .thanks {
     display: none; text-align: center; font-weight: 700; color: var(--pink);
@@ -120,50 +143,81 @@
 <main>
   <header class="hero">
     <h1>Hey Aliya</h1>
-    <p>This is a feedback form created only for you 🫵. Could you please answer the following questions…..
+    <p>It’s that time of the year again 📋. Saquib’s Annual Performance Review is due, and you are the entire review committee 🫵. Please assess his 2026 behaviour honestly, as his contract renewal for 2027 depends on it…..
       <span class="please">Pretty Please 🥺</span>
     </p>
+    <div class="countdown" id="countdown">
+      <div class="cd-title" id="cd-title">⏳ Saquib’s 2026 contract expires in:</div>
+      <div class="cd-units" id="cd-units" role="timer" aria-labelledby="cd-title">
+        <div><b id="cd-d">0</b><span id="cd-dl">days</span></div>
+        <div><b id="cd-h">00</b><span>hours</span></div>
+        <div><b id="cd-m">00</b><span>mins</span></div>
+        <div><b id="cd-s">00</b><span>secs</span></div>
+      </div>
+      <div class="cd-note" id="cd-note">(After that he works without a contract, and nobody wants that)</div>
+    </div>
   </header>
 
   <form id="checkin" autocomplete="off">
     <div class="q">
-      <label for="q1">Q1. Apart from the obvious “two” things, which three things Saquib did that annoyed Aliya?
-        <small>(You can list more if you want, because I know there are a plethora of these things)</small></label>
-      <textarea id="q1" name="q1" placeholder="Spill it…" rows="3"></textarea>
+      <label for="q1">Q1. What has Saquib done that made Aliya’s heart go all mushy, even if the poor guy had no clue?
+        <small>(He would like to do it again, on purpose this time)</small></label>
+      <textarea id="q1" name="q1" placeholder="Expose your soft side…" rows="3"></textarea>
+    </div>
+
+    <div class="q" role="group" aria-labelledby="q2-title">
+      <div class="q-title" id="q2-title">Q2. Which qualities has Saquib brought out in Aliya?
+        <small>(Pick your top 5, but he won’t complain if you tick them all)</small></div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="q2" value="Patience"><span>Patience (lots of it) 🧘‍♀️</span></label>
+        <label class="chip"><input type="checkbox" name="q2" value="Silliness"><span>Silliness 🤪</span></label>
+        <label class="chip"><input type="checkbox" name="q2" value="Courage"><span>Courage 🦁</span></label>
+        <label class="chip"><input type="checkbox" name="q2" value="Trust"><span>Trust 🤝</span></label>
+        <label class="chip"><input type="checkbox" name="q2" value="Drama queen mode"><span>Drama queen mode 👑</span></label>
+        <label class="chip"><input type="checkbox" name="q2" value="Softness"><span>Softness 🧸</span></label>
+        <label class="chip"><input type="checkbox" name="q2" value="Doing everything herself"><span>Doing everything herself 🛠️</span></label>
+        <label class="chip"><input type="checkbox" name="q2" value="Worrying if he has eaten"><span>Worrying if he has eaten 🍛</span></label>
+        <label class="chip"><input type="checkbox" name="q2" value="Playfulness"><span>Playfulness 🎈</span></label>
+        <label class="chip"><input type="checkbox" name="q2" value="Being the responsible one"><span>Being the responsible one 📋</span></label>
+        <label class="chip"><input type="checkbox" name="q2" value="Kindness to herself"><span>Kindness to herself 🌸</span></label>
+        <label class="chip"><input type="checkbox" name="q2" value="Protectiveness"><span>Protectiveness 🐻</span></label>
+        <label class="chip"><input type="checkbox" name="q2" value="Tantrums"><span>Tantrums 😤</span></label>
+        <label class="chip"><input type="checkbox" name="q2" value="Fighting her own battles"><span>Fighting her own battles ⚔️</span></label>
+      </div>
+      <label class="other" for="q2_other">Other</label>
+      <textarea id="q2_other" name="q2_other" placeholder="Something he hasn't thought of…" rows="2"></textarea>
     </div>
 
     <div class="q">
-      <label for="q2">Q2. What should Saquib do less of in order to be a better partner for Aliya?</label>
-      <textarea id="q2" name="q2" placeholder="Be honest, he can take it…" rows="3"></textarea>
+      <label for="q3">Q3. When Aliya is having a bad day, how does Saquib do, and what should he do instead?
+        <small>(“Leave me alone and go away” is a valid answer)</small></label>
+      <textarea id="q3" name="q3" placeholder="Rate his emergency services…" rows="3"></textarea>
     </div>
 
     <div class="q">
-      <label for="q3">Q3. What can Saquib improve to be more likeable by Aliya?</label>
-      <textarea id="q3" name="q3" placeholder="Tell me how to level up…" rows="3"></textarea>
+      <label for="q4">Q4. Is there anything Saquib said or did that still stings a little, and he never properly fixed?
+        <small>(No explanations, no “but actually”. He will only listen, pinky promise 🤙)</small></label>
+      <textarea id="q4" name="q4" placeholder="He's sitting down, go ahead…" rows="3"></textarea>
     </div>
 
     <div class="q">
-      <label for="q4">Q4. What was the one thing Saquib did last week which made Aliya feel special?
-        <small>(Only mention one)</small></label>
-      <textarea id="q4" name="q4" placeholder="Just one, no cheating…" rows="3"></textarea>
+      <label for="q5">Q5. What part of herself does Aliya wish Saquib understood better?
+        <small>(He is learning on the job 🥺)</small></label>
+      <textarea id="q5" name="q5" placeholder="Educate the poor guy…" rows="3"></textarea>
     </div>
 
     <div class="q">
-      <label for="q5">Q5. Any message you want to convey to Saquib?</label>
-      <textarea id="q5" name="q5" placeholder="You can say anything" rows="3"></textarea>
+      <label for="q6">Q6. What should Saquib never ever stop doing, and what one thing must he change for the road ahead?
+        <small>(The ride is long and he plans to stay on it)</small></label>
+      <textarea id="q6" name="q6" placeholder="One to keep, one to fix…" rows="3"></textarea>
     </div>
 
-    <div class="q">
-      <label for="q6">Q6. Most importantly, Is Aliya enjoying the ride till now?</label>
-      <textarea id="q6" name="q6" placeholder="No need to be gentle with the answer" rows="3"></textarea>
-    </div>
-
-    <button type="submit">Send it with love 💌</button>
+    <button type="submit">Submit his review 💌</button>
     <div class="thanks" id="thanks" role="status"></div>
   </form>
 </main>
 
-<footer>Created by 🐼 for 🐯</footer>
+<footer>Submitted by 🐼 for the approval of 🐯</footer>
 
 <script>
   // Paste your Google Apps Script web app URL between the quotes (it ends in /exec)
@@ -184,9 +238,34 @@
   // If anything unexpected breaks, say so on screen instead of failing silently
   window.addEventListener('error', (ev) => show('Page error: ' + ev.message));
 
+  // Countdown to midnight on 1 January 2027, in the visitor's own time zone
+  const NEW_YEAR = new Date(2027, 0, 1);
+  const el = (id) => document.getElementById(id);
+  const two = (n) => String(n).padStart(2, '0');
+  let ticker;
+  function tick() {
+    const left = Math.ceil((NEW_YEAR - Date.now()) / 1000);
+    if (left <= 0) {
+      clearInterval(ticker);
+      el('cd-title').textContent = '🎉 Happy New Year, Aliya! Saquib’s contract has expired.';
+      el('cd-units').hidden = true;
+      el('cd-note').textContent = '(He is still showing up to work. Late reviews are accepted 🥺)';
+      return;
+    }
+    el('cd-d').textContent = Math.floor(left / 86400);
+    el('cd-dl').textContent = Math.floor(left / 86400) === 1 ? 'day' : 'days';
+    el('cd-h').textContent = two(Math.floor(left / 3600) % 24);
+    el('cd-m').textContent = two(Math.floor(left / 60) % 60);
+    el('cd-s').textContent = two(left % 60);
+  }
+  ticker = setInterval(tick, 1000);
+  tick();
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form).entries());
+    data.q2 = new FormData(form).getAll('q2').join(', '); // all ticked qualities in one cell
+    data.version = 'v2'; // tells these answers apart from v1
     btn.disabled = true;
     btn.textContent = 'Sending… 💌';
     if (!ENDPOINT) {
@@ -195,13 +274,13 @@
       try {
         // no-cors + URL-encoded body works with a Google Apps Script web app
         await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
-        show("Sent! Thank you, Ma'am 💗");
+        show("Review received! Saquib has been informed and is nervously waiting, Ma'am 💗");
       } catch (err) {
         show('Oops, that did not go through. Please try once more 🙈');
       }
     }
     btn.disabled = false;
-    btn.textContent = 'Send it with love 💌';
+    btn.textContent = 'Submit his review 💌';
   });
 </script>
 </body>
